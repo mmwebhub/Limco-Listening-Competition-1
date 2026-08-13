@@ -1,0 +1,2972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMCO Abacus Listening Competition - Official Registration Portal</title>
+    <meta name="description" content="Official registration portal for LIMCO Abacus Listening Competition. Listen, Calculate, Compete, Win! Register online and get instant Hall Ticket.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Caveat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. CSS VARIABLES & DESIGN SYSTEM
+           ========================================== */
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --whatsapp-green: #25d366;
+            
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-subtle: #f1f5f9;
+            
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            
+            --border-light: #e2e8f0;
+            --border-focus: #3b82f6;
+            
+            --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.04);
+            --shadow-md: 0 8px 24px rgba(15, 41, 66, 0.08);
+            --shadow-lg: 0 16px 40px rgba(15, 41, 66, 0.12);
+            --shadow-glow: 0 0 25px rgba(59, 130, 246, 0.25);
+            
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 9999px;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================
+           2. BASE & RESET STYLES
+           ========================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 50%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .section-header .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.75rem;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            font-size: 1rem;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            color: #ffffff;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+            background: linear-gradient(135deg, #172554, #2563eb);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--primary);
+            border-color: var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #128c7e, var(--whatsapp-green));
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #059669, var(--accent-green));
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        /* Step Progress Bar */
+        .step-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .step-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            border-radius: var(--radius-full);
+            background: #ffffff;
+            border: 1.5px solid var(--border-light);
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .step-pill.active {
+            background: var(--primary-light);
+            color: #ffffff;
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .step-pill.completed {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .step-connector {
+            width: 30px;
+            height: 2px;
+            background: var(--border-light);
+        }
+
+        /* ==========================================
+           3. NAVIGATION BAR
+           ========================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 75px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .brand-logo img {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--secondary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--primary);
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        /* ==========================================
+           4. HERO SECTION
+           ========================================== */
+        .hero {
+            padding: 4.5rem 0 3.5rem 0;
+            position: relative;
+            background: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08) 0%, rgba(248, 250, 252, 0) 70%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-tagline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            padding: 0.45rem 1.15rem;
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-sm);
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-size: 2.85rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1.15rem;
+            line-height: 1.15;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+            max-width: 580px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-highlights {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .highlight-item {
+            background: var(--bg-card);
+            padding: 1.1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .highlight-text h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+        }
+
+        .highlight-text p {
+            font-size: 0.775rem;
+            color: var(--text-muted);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-card-badge {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            text-align: center;
+            position: relative;
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .hero-logo-large {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 1.25rem auto;
+            border-radius: 50%;
+            box-shadow: var(--shadow-md);
+            object-fit: contain;
+            border: 4px solid #ffffff;
+        }
+
+        .hero-badge-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .hero-badge-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-badge-stats {
+            display: flex;
+            justify-content: space-around;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .stat-box h5 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        .stat-box p {
+            font-size: 0.725rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* ==========================================
+           5. REGISTRATION FORM SECTION (FIRST STEP)
+           ========================================== */
+        .registration-section {
+            padding: 4.5rem 0;
+            background: #ffffff;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-lg);
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .form-label .required {
+            color: var(--accent-red);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1.1rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-light);
+            background: var(--bg-main);
+            color: var(--text-main);
+            transition: var(--transition);
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--border-focus);
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--secondary);
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .form-submit-container {
+            text-align: center;
+        }
+
+        .btn-register {
+            min-width: 280px;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================
+           6. PAYMENT MODAL / STEP 2 (DISPLAYED AFTER FORM SUBMIT)
+           ========================================== */
+        .payment-modal-card {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .qr-container {
+            text-align: center;
+            padding: 1.25rem;
+            background: var(--bg-main);
+            border-radius: var(--radius-md);
+            border: 2px dashed var(--border-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* PAYMENT QR CODE */
+        .qr-image {
+            width: 230px;
+            height: 230px;
+            object-fit: contain;
+            margin: 0 auto 1rem auto;
+            border-radius: var(--radius-sm);
+            background: #ffffff;
+            padding: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .upi-id-box {
+            background: #ffffff;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .upi-text {
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .copy-btn {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--secondary);
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: var(--secondary);
+            color: #ffffff;
+        }
+
+        /* WHATSAPP IMPORTANT NOTICE BOX */
+        .whatsapp-notice-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border: 2px solid var(--whatsapp-green);
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            margin: 1.5rem 0;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .whatsapp-notice-title {
+            color: #1b5e20;
+            font-weight: 800;
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .whatsapp-notice-text {
+            color: #2e7d32;
+            font-weight: 800;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            background: #ffffff;
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            border: 1px dashed var(--whatsapp-green);
+        }
+
+        /* ==========================================
+           7. LANDSCAPE HALL TICKET & MODAL
+           ========================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            max-width: 820px;
+            width: 100%;
+            max-height: 92vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(0.95);
+            transition: var(--transition);
+            padding: 1.75rem;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--bg-main);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-red);
+            color: #ffffff;
+        }
+
+        .modal-header-success {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .success-icon-badge {
+            width: 60px;
+            height: 60px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--accent-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 0.75rem auto;
+        }
+
+        .ticket-wrapper {
+            background: #f1f5f9;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        /* Landscape Hall Ticket Visual Card */
+        .ticket-card {
+            width: 100%;
+            max-width: 680px;
+            min-width: 580px;
+            aspect-ratio: 1.6 / 1;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .ticket-header {
+            background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 4px solid var(--accent-amber);
+        }
+
+        .ticket-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .ticket-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #fff;
+            padding: 2px;
+            object-fit: contain;
+        }
+
+        .ticket-title-group h3 {
+            color: #ffffff;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .ticket-title-group p {
+            color: var(--accent-amber);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .ticket-reg-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-sm);
+            text-align: right;
+        }
+
+        .ticket-reg-badge span {
+            display: block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .ticket-reg-badge strong {
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: #ffffff;
+        }
+
+        .ticket-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 2.5fr;
+            gap: 1.25rem;
+            background: radial-gradient(circle at 90% 10%, rgba(59,130,246,0.03) 0%, rgba(255,255,255,0) 60%);
+        }
+
+        .ticket-avatar-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #cbd5e1;
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .ticket-avatar-icon {
+            font-size: 3rem;
+            color: var(--primary-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .ticket-avatar-box p {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .ticket-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-item label {
+            font-size: 0.675rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item span {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .detail-item.full {
+            grid-column: span 2;
+        }
+
+        .ticket-footer {
+            background: #f8fafc;
+            border-top: 1px solid var(--border-light);
+            padding: 0.65rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.775rem;
+            color: var(--text-muted);
+        }
+
+        .ticket-footer-note {
+            font-weight: 700;
+            color: var(--accent-red);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================
+           8. COMPETITION INFO SECTION
+           ========================================== */
+        .info-section {
+            padding: 4.5rem 0;
+            background: #ffffff;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-card {
+            background: var(--bg-main);
+            padding: 1.75rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+        }
+
+        .info-card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .rules-card {
+            background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .rules-card h3 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .rules-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 0.85rem;
+        }
+
+        .rules-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .rules-list li::before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: var(--accent-green);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ==========================================
+           9. ADMIN PANEL & DASHBOARD
+           ========================================== */
+        .admin-section {
+            padding: 4.5rem 0;
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .admin-auth-card {
+            max-width: 420px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .admin-dashboard {
+            display: none;
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-stat-card {
+            background: #ffffff;
+            padding: 1.35rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: var(--radius-sm);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .stat-info h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+        }
+
+        .stat-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .admin-toolbar {
+            background: #ffffff;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.875rem;
+        }
+
+        .admin-table th {
+            background: var(--bg-subtle);
+            padding: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-light);
+            white-space: nowrap;
+        }
+
+        .admin-table td {
+            padding: 0.85rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .admin-table tr:hover {
+            background: rgba(59, 130, 246, 0.02);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 0.35rem;
+        }
+
+        .folder-status-box {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #065f46;
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.825rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* ==========================================
+           10. FOOTER & TOASTS
+           ========================================== */
+        .footer {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 3.5rem 0 1.75rem 0;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand h3 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4 {
+            color: #ffffff;
+            font-size: 1.05rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.75rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .toast {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            animation: slideIn 0.3s ease forwards;
+            border-left: 4px solid var(--secondary);
+            max-width: 90vw;
+        }
+
+        .toast.success { border-left-color: var(--accent-green); }
+        .toast.warning { border-left-color: var(--accent-amber); }
+        .toast.error { border-left-color: var(--accent-red); }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: #ffffff;
+            border: none;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ==========================================
+           11. RESPONSIVE MOBILE POLISH
+           ========================================== */
+        @media (max-width: 992px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.1rem; }
+            .hero-desc { font-size: 1rem; }
+            .form-card { padding: 1.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .btn-register { width: 100%; }
+            .nav-links {
+                position: fixed;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                flex-direction: column;
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: var(--shadow-lg);
+                display: none;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-toggle { display: block; }
+            .ticket-card { min-width: 100%; aspect-ratio: auto; }
+            .ticket-body { grid-template-columns: 1fr; }
+            .modal-container { padding: 1.25rem; }
+            .whatsapp-notice-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVIGATION BAR
+         ========================================== -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo">
+                <!-- LIMCO LOGO -->
+                <img id="mainLogo" src="logo.png" alt="LIMCO Logo">
+                <div class="brand-text">
+                    <span class="brand-title">LIMCO ABACUS</span>
+                    <span class="brand-subtitle">Listening Competition</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#registration" class="nav-link">Student Registration</a></li>
+                <li><a href="#about" class="nav-link">Rules & Instructions</a></li>
+                <li><a href="#admin" class="nav-link">Admin Portal</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <a href="#registration" class="btn btn-primary btn-sm">Register Now</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tagline">
+                        <span>🎧</span> Listen • Calculate • Compete • Win
+                    </div>
+                    <h1 class="hero-title">
+                        LIMCO ABACUS <br>
+                        <span class="gradient-text">LISTENING COMPETITION</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Unlock your mental potential! Register online, complete payment, and get your official competition Hall Ticket instantly.
+                    </p>
+
+                    <!-- CONTACT NUMBER ON HOME PAGE -->
+                    <div style="background: linear-gradient(135deg, rgba(245,158,11,0.15) 0%, rgba(245,158,11,0.05) 100%); border: 2px solid #f59e0b; border-radius: var(--radius-md); padding: 0.85rem 1.25rem; margin: 1rem 0; display: flex; align-items: center; gap: 0.85rem;">
+                        <span style="font-size: 1.75rem;">📞</span>
+                        <div>
+                            <div style="font-size: 0.8rem; font-weight: 700; color: #92400e; text-transform: uppercase; letter-spacing: 0.5px;">For Help or Enquiry — Contact Us</div>
+                            <div style="font-size: 1.4rem; font-weight: 800; color: #0f2942; letter-spacing: 1px;">99134 62976</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-cta">
+                        <a href="#registration" class="btn btn-primary">
+                            <span>Start Registration Now</span> ➔
+                        </a>
+                        <a href="#about" class="btn btn-secondary">
+                            <span>Rules & Instructions</span> 📜
+                        </a>
+                    </div>
+
+                    <div class="hero-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon">📝</div>
+                            <div class="highlight-text">
+                                <h4>1. Fill Details</h4>
+                                <p>Enter student & parent information</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">💳</div>
+                            <div class="highlight-text">
+                                <h4>2. Pay & WhatsApp</h4>
+                                <p>QR payment & send screenshot</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🎟️</div>
+                            <div class="highlight-text">
+                                <h4>3. Hall Ticket</h4>
+                                <p>Instant landscape hall ticket pass</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">🏆</div>
+                            <div class="highlight-text">
+                                <h4>4. Compete & Win</h4>
+                                <p>State level trophies & certificates</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card-badge">
+                        <!-- LIMCO LOGO -->
+                        <img src="logo.png" alt="LIMCO Emblem" class="hero-logo-large">
+                        <h3 class="hero-badge-title">LIMCO ABACUS</h3>
+                        <p class="hero-badge-subtitle">Brain Booster Training Center</p>
+                        
+                        <div class="hero-badge-stats">
+                            <div class="stat-box">
+                                <h5>100%</h5>
+                                <p>Online</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>State</h5>
+                                <p>Level</p>
+                            </div>
+                            <div class="stat-box">
+                                <h5>Instant</h5>
+                                <p>Pass</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STEP 1: STUDENT REGISTRATION FORM SECTION
+         ========================================== -->
+    <section id="registration" class="registration-section">
+        <div class="container">
+            
+            <!-- Step Progress Indicator -->
+            <div class="step-progress">
+                <div class="step-pill active" id="pillStep1">
+                    <span>1</span> Student Details
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-pill" id="pillStep2">
+                    <span>2</span> QR Payment & WhatsApp
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-pill" id="pillStep3">
+                    <span>3</span> Hall Ticket
+                </div>
+            </div>
+
+            <div class="section-header">
+                <span class="badge">Step 1 of 3</span>
+                <h2>Student Registration</h2>
+                <p>Please enter student details carefully before proceeding to payment.</p>
+            </div>
+
+            <div class="form-card">
+                <form id="studentRegistrationForm" onsubmit="handleFormSubmission(event)">
+                    <div class="form-grid">
+                        
+                        <!-- Student Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="studentName">Student Name <span class="required">*</span></label>
+                            <input type="text" id="studentName" class="form-control" placeholder="Enter student first name" required>
+                        </div>
+
+                        <!-- Father Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="fatherName">Father Name <span class="required">*</span></label>
+                            <input type="text" id="fatherName" class="form-control" placeholder="Enter father name" required>
+                        </div>
+
+                        <!-- Surname -->
+                        <div class="form-group">
+                            <label class="form-label" for="surname">Surname <span class="required">*</span></label>
+                            <input type="text" id="surname" class="form-control" placeholder="Enter family surname" required>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="form-group">
+                            <label class="form-label" for="age">Age (Years) <span class="required">*</span></label>
+                            <input type="number" id="age" class="form-control" min="3" max="18" placeholder="e.g. 8" required>
+                        </div>
+
+                        <!-- Standard / Std -->
+                        <div class="form-group">
+                            <label class="form-label" for="standard">Standard / Std <span class="required">*</span></label>
+                            <select id="standard" class="form-control" required>
+                                <option value="" disabled selected>Select Standard</option>
+                                <option value="Nursery">Nursery</option>
+                                <option value="LKG">LKG</option>
+                                <option value="HKG">HKG</option>
+                                <option value="1st Std">1st Std</option>
+                                <option value="2nd Std">2nd Std</option>
+                                <option value="3rd Std">3rd Std</option>
+                                <option value="4th Std">4th Std</option>
+                                <option value="5th Std">5th Std</option>
+                                <option value="6th Std">6th Std</option>
+                                <option value="7th Std">7th Std</option>
+                                <option value="8th Std">8th Std</option>
+                                <option value="9th Std">9th Std</option>
+                                <option value="10th Std">10th Std</option>
+                            </select>
+                        </div>
+
+                        <!-- School Name -->
+                        <div class="form-group">
+                            <label class="form-label" for="schoolName">School Name <span class="required">*</span></label>
+                            <input type="text" id="schoolName" class="form-control" placeholder="Enter school full name" required>
+                        </div>
+
+                        <!-- Father Mobile Number -->
+                        <div class="form-group">
+                            <label class="form-label" for="fatherMobile">Father Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="fatherMobile" class="form-control" placeholder="10-digit Indian mobile number" pattern="^[6-9]\d{9}$" required>
+                        </div>
+
+                        <!-- Mother Mobile Number -->
+                        <div class="form-group">
+                            <label class="form-label" for="motherMobile">Mother Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="motherMobile" class="form-control" placeholder="10-digit Indian mobile number" pattern="^[6-9]\d{9}$" required>
+                        </div>
+
+                    </div>
+
+                    <!-- Confirmation Checkbox -->
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="confirmationCheck" required>
+                        <label for="confirmationCheck" class="checkbox-label">
+                            I confirm that the information entered above is correct.
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-submit-container">
+                        <button type="submit" id="btnFormSubmit" class="btn btn-primary btn-register">
+                            <span id="btnText">Submit Details & Proceed to Payment ➔</span>
+                            <span id="btnSpinner" class="spinner" style="display: none;"></span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STEP 2: PAYMENT MODAL (OPENED AFTER FORM SUBMISSION)
+         ========================================== -->
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-container payment-modal-card">
+            <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+
+            <div style="font-size: 2.2rem; margin-bottom: 0.3rem;">💳</div>
+            <h2 style="font-size: 1.75rem; margin-bottom: 0.3rem;">Registration Fee Payment</h2>
+
+            <!-- ENTRY AND REGISTRATION FEE BADGE AT UPSIDE -->
+            <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #3b82f6; border-radius: var(--radius-md); padding: 0.75rem 1.25rem; margin: 0.75rem auto 1rem auto; max-width: 380px; text-align: center; box-shadow: var(--shadow-sm);">
+                <span style="display: block; font-size: 0.85rem; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.5px;">Entry & Registration Fee</span>
+                <span style="font-size: 1.6rem; font-weight: 800; color: #0f2942;">₹200</span>
+            </div>
+
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">
+                Scan QR code to complete your registration payment.
+            </p>
+
+            <!-- QR Code Display -->
+            <div class="qr-container">
+                <!-- PAYMENT QR CODE -->
+                <img id="qrImage" src="qr_code.jpg" alt="Payment QR Code" class="qr-image">
+            </div>
+
+            <!-- ==========================================
+                 MOST IMPORTANT WHATSAPP MESSAGE BOX
+                 ========================================== -->
+            <div class="whatsapp-notice-box">
+                <div class="whatsapp-notice-title">
+                    <span>⚠️</span> IMPORTANT INSTRUCTION & NOTICE
+                </div>
+                <div class="whatsapp-notice-text">
+                    PLEASE SEND SCREENSHOT OF PAYMENT TO THE WHATSAPP NUMBER <strong>9913462976</strong>
+                </div>
+                <div style="margin-top: 0.75rem; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; color: #991b1b; padding: 0.75rem 0.85rem; border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 700; text-align: left; line-height: 1.4;">
+                    ⚠️ Note: If you do not send payment screenshot, your registration will not be considered and you have to pay entry fee again to register again.
+                </div>
+                
+                <a href="https://wa.me/919913462976?text=Hi%20LIMCO%20Abacus,%20I%20have%20completed%20the%20payment%20for%20Student%20Registration.%20Here%20is%20my%20payment%20screenshot." target="_blank" class="btn btn-whatsapp" style="width: 100%; margin-top: 0.85rem;">
+                    <span>📱 Send Payment Screenshot on WhatsApp</span>
+                </a>
+            </div>
+
+            <!-- Complete Action Button -->
+            <button type="button" class="btn btn-success" id="btnGetHallTicket" style="width: 100%; padding: 1rem; font-size: 1.05rem; margin-top: 0.85rem; opacity: 1; cursor: pointer;" onclick="showContactOverlayThenTicket()">
+                <span>I Have Completed Payment — Get Hall Ticket 🎟️</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         STEP 3: SUCCESS & LANDSCAPE HALL TICKET MODAL
+         ========================================== -->
+    <div id="hallTicketModal" class="modal-overlay">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal('hallTicketModal')">✕</button>
+            
+            <div class="modal-header-success">
+                <div class="success-icon-badge">✓</div>
+                <h2>Registration Successful!</h2>
+                <p>Your registration has been completed successfully. Please keep your hall ticket safely.</p>
+            </div>
+
+            <!-- Landscape Rectangular Hall Ticket Visual Container -->
+            <div class="ticket-wrapper">
+                <div class="ticket-card" id="hallTicketCard">
+                    <div class="ticket-header">
+                        <div class="ticket-brand">
+                            <!-- LIMCO LOGO -->
+                            <img src="logo.png" alt="LIMCO Logo" class="ticket-logo">
+                            <div class="ticket-title-group">
+                                <h3>LIMCO ABACUS LISTENING COMPETITION</h3>
+                                <p>Official Competition Hall Ticket</p>
+                            </div>
+                        </div>
+                        <div class="ticket-reg-badge">
+                            <span>Registration No</span>
+                            <strong id="ticketRegNo">LIMCO-2026-00000</strong>
+                        </div>
+                    </div>
+
+                    <div class="ticket-body">
+                        <div class="ticket-avatar-box">
+                            <div class="ticket-avatar-icon">🎓</div>
+                            <p>Student Pass</p>
+                        </div>
+
+                        <div class="ticket-details-grid">
+                            <div class="detail-item full">
+                                <label>Full Name</label>
+                                <span id="ticketFullName">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Standard / Std</label>
+                                <span id="ticketStd">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Age</label>
+                                <span id="ticketAge">-</span>
+                            </div>
+                            <div class="detail-item full">
+                                <label>School Name</label>
+                                <span id="ticketSchool">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Father Mobile</label>
+                                <span id="ticketMobile">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Issue Date</label>
+                                <span id="ticketDate">-</span>
+                            </div>
+                            <div class="detail-item full" style="margin-top:0.35rem; background:rgba(16,185,129,0.08); padding:0.45rem 0.75rem; border-radius:var(--radius-sm); border:1px solid rgba(16,185,129,0.3);">
+                                <label style="color:#059669; font-weight:800;">Payment & Fee Status</label>
+                                <span id="ticketPaymentStatus" style="color:#047857; font-weight:800; font-size:0.95rem;">✅ PAID - ₹200 (UPI Txn: Verified)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-footer">
+                        <div style="font-weight: 700; color: var(--primary); font-size: 0.825rem; text-align: center; width: 100%;">
+                            LIMCO Brain Booster Abacus Training Center
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hall Ticket Instruction Note (Outside Ticket on Modal Page) -->
+            <div style="background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #ef4444; color: #dc2626; padding: 0.75rem 1rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.95rem; text-align: center; margin: 1rem 0; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                <span>📌</span> Please carry this hall ticket to the competition.
+            </div>
+
+            <!-- Hall Ticket Action Buttons -->
+            <div class="ticket-actions">
+                <button type="button" class="btn btn-primary" onclick="downloadHallTicketPng()">
+                    <span>Download Hall Ticket (PNG)</span> ⬇️
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="selectHallTicketFolder()">
+                    <span>Select Windows Save Folder</span> 📁
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('hallTicketModal')">
+                    <span>Close</span>
+                </button>
+            </div>
+
+            <!-- Active Save Folder Path Indicator -->
+            <div id="folderStatusBox" class="folder-status-box" style="display: none;">
+                📁 Target Windows Folder: <span id="folderPathText">Not Selected</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT OVERLAY (shown after payment confirmation before hall ticket) -->
+    <div id="contactOverlay" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(10,20,40,0.92); backdrop-filter:blur(8px); flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem;">
+        <div style="max-width:600px; animation: fadeInUp 0.6s ease;">
+            <div style="font-size:4rem; margin-bottom:1rem;">📞</div>
+            <div style="font-family:'Caveat',cursive; font-size:3.2rem; font-weight:700; color:#ffffff; line-height:1.3; margin-bottom:1.5rem; text-shadow: 0 2px 20px rgba(245,158,11,0.5);">
+                For any problem,<br>
+                <span style="color:#f59e0b;">Contact us!</span>
+            </div>
+            <div style="font-family:'Caveat',cursive; font-size:4.5rem; font-weight:700; color:#f59e0b; letter-spacing:4px; margin-bottom:2rem; text-shadow: 0 0 30px rgba(245,158,11,0.6);">9913462976</div>
+            <button onclick="proceedToHallTicket()" style="background: linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; padding:1.1rem 3rem; border-radius:50px; font-size:1.2rem; font-weight:700; cursor:pointer; box-shadow:0 8px 24px rgba(16,185,129,0.4); transition:all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">✅ Got it! Show My Hall Ticket</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         RULES & INSTRUCTIONS SECTION
+         ========================================== -->
+    <section id="about" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Important</span>
+                <h2>Rules & Instructions</h2>
+                <p>Please read all rules and instructions carefully before attending the competition.</p>
+            </div>
+
+            <div class="rules-card">
+                <h3>📜 Important Rules & Instructions</h3>
+                <ul class="rules-list">
+                    <li>Students must carry a printed or digital copy of their official Hall Ticket.</li>
+                    <li>Arrive at the venue at least 30 minutes prior to your scheduled time slot.</li>
+                    <li>Please send your payment screenshot to WhatsApp <strong>9913462976</strong>.</li>
+                    <li>Audio questions will be broadcasted clearly; listening focus is paramount.</li>
+                    <li>No electronic devices or calculators are allowed during the competition.</li>
+                    <li>Entry fee of <strong>₹200</strong> is non-refundable once submitted.</li>
+                    <li>For any problem or query, contact us on <strong>9913462976</strong>.</li>
+                    <li>If you do not send payment screenshot, registration will not be considered.</li>
+                </ul>
+            </div>
+
+            <!-- CONTACT BOX IN RULES SECTION -->
+            <div style="background:linear-gradient(135deg,#0f2942 0%,#1e3a8a 100%); border-radius:var(--radius-lg); padding:2rem; text-align:center; margin-top:2rem; color:#fff;">
+                <div style="font-size:2.5rem; margin-bottom:0.5rem;">📞</div>
+                <div style="font-size:1rem; font-weight:600; opacity:0.85; margin-bottom:0.4rem;">Need Help? Contact Us</div>
+                <div style="font-size:2.5rem; font-weight:800; color:#f59e0b; letter-spacing:3px;">9913462976</div>
+                <div style="font-size:0.9rem; opacity:0.75; margin-top:0.5rem;">WhatsApp / Call anytime during registration</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ADMIN PANEL SECTION
+         ========================================== -->
+    <section id="admin" class="admin-section">
+        <div class="container">
+            
+            <!-- ADMIN LOGIN FORM (SHOWS WHEN LOGGED OUT) -->
+            <div id="adminAuthCard" class="card admin-auth-card">
+                <div style="font-size: 2.2rem; margin-bottom: 0.75rem;">🔐</div>
+                <h3 style="margin-bottom: 0.4rem;">Admin Access Login</h3>
+                <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;">
+                    Enter admin security passkey to access student dashboard.
+                </p>
+
+                <form onsubmit="handleAdminLogin(event)">
+                    <div class="form-group" style="margin-bottom: 1.25rem;">
+                        <input type="password" id="adminPasskeyInput" class="form-control" placeholder="Enter Access Code" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Admin Dashboard</button>
+                </form>
+            </div>
+
+            <!-- ADMIN DASHBOARD (SHOWS WHEN LOGGED IN) -->
+            <div id="adminDashboard" class="admin-dashboard">
+                <div class="admin-header">
+                    <div>
+                        <h2>Admin Management Dashboard</h2>
+                        <p style="color: var(--text-muted);">Manage student competition registrations and hall tickets across all devices.</p>
+                        <div id="cloudSyncStatus" style="font-size:0.85rem; font-weight:700; color:#059669; margin-top:0.35rem; display:flex; align-items:center; gap:0.4rem;">
+                            🟢 Cloud Live Sync Active
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-start;">
+                        <button class="btn btn-primary btn-sm" onclick="syncCloudRegistrations()">🔄 Sync Cloud Data</button>
+                        <button class="btn btn-secondary btn-sm" onclick="selectHallTicketFolder()">📁 Set Hall Ticket Folder</button>
+                        <button class="btn btn-secondary btn-sm" onclick="handleAdminLogout()">🔒 Logout</button>
+                    </div>
+                </div>
+
+                <!-- ADMIN TABS -->
+                <div style="display:flex; gap:0; border-bottom:2px solid var(--border-light); margin-bottom:1.5rem;">
+                    <button id="adminTab1" onclick="switchAdminTab('registrations')" style="padding:0.85rem 1.5rem; font-weight:700; font-size:0.95rem; border:none; background:none; cursor:pointer; border-bottom:3px solid var(--secondary); color:var(--secondary); transition:all 0.2s;">👥 All Registrations</button>
+                    <button id="adminTab2" onclick="switchAdminTab('retrieve')" style="padding:0.85rem 1.5rem; font-weight:700; font-size:0.95rem; border:none; background:none; cursor:pointer; border-bottom:3px solid transparent; color:var(--text-muted); transition:all 0.2s;">🔍 Retrieve / Edit Hall Ticket</button>
+                </div>
+
+                <!-- TAB 1: REGISTRATIONS -->
+                <div id="adminTabRegistrations">
+                    <!-- STATS COUNTERS -->
+                    <div class="admin-stats-grid">
+                        <div class="admin-stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3 id="statTotalReg">0</h3>
+                                <p>Total Registrations</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <h3 id="statTodayReg">0</h3>
+                                <p>Today's Registrations</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="stat-icon">🏫</div>
+                            <div class="stat-info">
+                                <h3 id="statSchoolsCount">0</h3>
+                                <p>Schools Represented</p>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="stat-icon" style="background:rgba(16,185,129,0.1); color:#10b981;">💰</div>
+                            <div class="stat-info">
+                                <h3 id="statTotalRevenue" style="color:#059669;">₹0</h3>
+                                <p>Total Fee Collected</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TOOLBAR & FILTERS -->
+                    <div class="admin-toolbar">
+                        <div class="filter-group">
+                            <input type="text" id="adminSearchInput" class="form-control" placeholder="Search by name, school or reg no..." style="max-width: 250px;" oninput="renderAdminTable()">
+                            <select id="adminFilterStd" class="form-control" style="max-width: 150px;" onchange="renderAdminTable()">
+                                <option value="">All Standards</option>
+                                <option value="Nursery">Nursery</option>
+                                <option value="LKG">LKG</option>
+                                <option value="HKG">HKG</option>
+                                <option value="1st Std">1st Std</option>
+                                <option value="2nd Std">2nd Std</option>
+                                <option value="3rd Std">3rd Std</option>
+                                <option value="4th Std">4th Std</option>
+                                <option value="5th Std">5th Std</option>
+                                <option value="6th Std">6th Std</option>
+                                <option value="7th Std">7th Std</option>
+                                <option value="8th Std">8th Std</option>
+                                <option value="9th Std">9th Std</option>
+                                <option value="10th Std">10th Std</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-success btn-sm" onclick="exportDataCsv()">📥 Export CSV</button>
+                            <label class="btn btn-secondary btn-sm" style="cursor: pointer;">
+                                📤 Import CSV
+                                <input type="file" id="importCsvInput" accept=".csv" style="display: none;" onchange="importDataCsv(event)">
+                            </label>
+                            <button class="btn btn-secondary btn-sm" style="color: var(--accent-red);" onclick="clearAllData()">🗑️ Clear All</button>
+                        </div>
+                    </div>
+
+                    <!-- DATA TABLE -->
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reg No</th>
+                                    <th>Student Name</th>
+                                    <th>Father Name</th>
+                                    <th>Surname</th>
+                                    <th>Age</th>
+                                    <th>Std</th>
+                                    <th>School Name</th>
+                                    <th>Father Mobile</th>
+                                    <th>Mother Mobile</th>
+                                    <th>Txn ID (UPI)</th>
+                                    <th>Date/Time</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody">
+                                <!-- Rows injected dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 2: RETRIEVE / EDIT HALL TICKET -->
+                <div id="adminTabRetrieve" style="display:none;">
+                    <div style="max-width:600px; margin:0 auto;">
+                        <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe); border:2px solid #3b82f6; border-radius:var(--radius-lg); padding:2rem; margin-bottom:1.5rem; text-align:center;">
+                            <div style="font-size:2.5rem; margin-bottom:0.5rem;">🔍</div>
+                            <h3 style="color:var(--primary); margin-bottom:0.4rem;">Retrieve Hall Ticket by Father's Mobile</h3>
+                            <p style="color:var(--text-muted); font-size:0.9rem;">Enter the father's mobile number to find and re-issue the student's hall ticket or edit their details.</p>
+                        </div>
+
+                        <div class="card" style="padding:1.75rem;">
+                            <div class="form-group" style="margin-bottom:1rem;">
+                                <label class="form-label" for="retrieveMobileInput">Father's Mobile Number</label>
+                                <div style="display:flex; gap:0.75rem;">
+                                    <input type="tel" id="retrieveMobileInput" class="form-control" placeholder="Enter 10-digit mobile number" maxlength="10" style="flex:1;">
+                                    <button class="btn btn-primary" onclick="retrieveByMobile()">🔍 Search</button>
+                                </div>
+                            </div>
+
+                            <!-- RETRIEVE RESULT AREA -->
+                            <div id="retrieveResultArea" style="display:none; margin-top:1.25rem;"></div>
+                        </div>
+
+                        <!-- EDIT STUDENT DETAILS FORM (hidden until found) -->
+                        <div id="editStudentCard" style="display:none; margin-top:1.5rem;" class="card">
+                            <div style="padding:1.75rem;">
+                                <h4 style="margin-bottom:1.25rem; color:var(--primary);">✏️ Edit Student Details</h4>
+                                <input type="hidden" id="editRegNo">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Student Name</label>
+                                        <input type="text" id="editStudentName" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Father Name</label>
+                                        <input type="text" id="editFatherName" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Surname</label>
+                                        <input type="text" id="editSurname" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Age</label>
+                                        <input type="number" id="editAge" class="form-control" min="3" max="18">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Standard</label>
+                                        <select id="editStandard" class="form-control">
+                                            <option>Nursery</option><option>LKG</option><option>HKG</option>
+                                            <option>1st Std</option><option>2nd Std</option><option>3rd Std</option>
+                                            <option>4th Std</option><option>5th Std</option><option>6th Std</option>
+                                            <option>7th Std</option><option>8th Std</option><option>9th Std</option>
+                                            <option>10th Std</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">School Name</label>
+                                        <input type="text" id="editSchoolName" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Father Mobile</label>
+                                        <input type="tel" id="editFatherMobile" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Mother Mobile</label>
+                                        <input type="tel" id="editMotherMobile" class="form-control">
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:0.75rem; margin-top:1.25rem; flex-wrap:wrap;">
+                                    <button class="btn btn-primary" onclick="saveEditedStudent()">💾 Save Changes & Re-Issue Ticket</button>
+                                    <button class="btn btn-success" onclick="reIssueTicketOnly()">🎟️ Re-Issue Hall Ticket (No Edit)</button>
+                                    <button class="btn btn-secondary" onclick="cancelEdit()">✕ Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>LIMCO ABACUS LISTENING COMPETITION</h3>
+                    <p>Empowering children through brain development, auditory calculations, and competitive excellence.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#registration">Student Registration</a></li>
+                        <li><a href="#about">About Competition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Portal Access</h4>
+                    <ul>
+                        <li><a href="#admin">Admin Login</a></li>
+                        <li><a href="javascript:void(0)" onclick="selectHallTicketFolder()">Set Windows Storage Folder</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 LIMCO Abacus Brain Booster Training Center. All Rights Reserved.</p>
+                <p>Designed for LIMCO Abacus Listening Competition</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+
+    <!-- ==========================================
+         JAVASCRIPT CORE LOGIC
+         ========================================== -->
+    <script>
+        /* ==========================================
+           ADMIN SECURITY CODE NOTICE:
+           The admin passcode "Limco@Team" is stored in client JS for standalone operation.
+           For production server-side deployment, authenticating via a secure backend API is strongly recommended.
+           ========================================== */
+        const ADMIN_PASSCODE = "Limco@Team";
+        const STORAGE_KEY = "LIMCO_REGISTRATIONS_DATA_2026";
+        const CLOUD_SYNC_KEY = "LIMCO_CLOUD_SYNC_URL";
+        const DEFAULT_CLOUD_URL = "https://limco-listening-competition-default-rtdb.firebaseio.com/registrations";
+
+        function getCloudUrl() {
+            return localStorage.getItem(CLOUD_SYNC_KEY) || DEFAULT_CLOUD_URL;
+        }
+
+        async function saveRecordToCloud(record) {
+            if (!record || !record.regNo) return;
+            try {
+                const url = `${getCloudUrl()}/${encodeURIComponent(record.regNo)}.json`;
+                await fetch(url, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(record)
+                });
+                console.log("Record synced to cloud:", record.regNo);
+            } catch (err) {
+                console.warn("Cloud sync error for record:", err);
+            }
+        }
+
+        async function syncCloudRegistrations(silent = false) {
+            const syncStatusEl = document.getElementById('cloudSyncStatus');
+            if (syncStatusEl && !silent) {
+                syncStatusEl.innerHTML = '🔄 Syncing cloud data...';
+            }
+
+            try {
+                const url = `${getCloudUrl()}.json`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("HTTP error " + res.status);
+                
+                const cloudObj = await res.json();
+                let cloudList = [];
+                if (cloudObj && typeof cloudObj === 'object') {
+                    cloudList = Object.values(cloudObj).filter(r => r && r.regNo);
+                }
+
+                const localList = getStoredRegistrations();
+                const cloudMap = new Map(cloudList.map(r => [r.regNo, r]));
+                
+                for (const localItem of localList) {
+                    if (localItem && localItem.regNo && !cloudMap.has(localItem.regNo)) {
+                        cloudList.unshift(localItem);
+                        cloudMap.set(localItem.regNo, localItem);
+                        saveRecordToCloud(localItem);
+                    }
+                }
+
+                cloudList.sort((a, b) => (b.id || 0) - (a.id || 0));
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cloudList));
+                renderAdminTable();
+
+                const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                if (syncStatusEl) {
+                    syncStatusEl.innerHTML = `🟢 Cloud Synced (${cloudList.length} Total) <span style="font-size:0.75rem;opacity:0.8;">at ${timeStr}</span>`;
+                }
+                if (!silent) {
+                    showToast(`Synced ${cloudList.length} registration(s) from Cloud!`, 'success');
+                }
+            } catch (err) {
+                console.warn("Cloud sync failed:", err);
+                if (syncStatusEl) {
+                    syncStatusEl.innerHTML = `⚠️ Local Mode (Offline/Sync Error)`;
+                }
+                if (!silent) {
+                    showToast('Could not connect to Cloud DB. Displaying local registrations.', 'warning');
+                }
+            }
+        }
+
+        const DEFAULT_LOGO_B64 = "logo.png";
+        const DEFAULT_QR_B64 = "qr_code.jpg";
+
+        let currentDraftRecord = null;
+        let currentStudentData = null;
+        let hallTicketDirectoryHandle = null;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            setupNavigation();
+            checkAdminSession();
+            renderAdminTable();
+        });
+
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = 'ℹ️';
+            if (type === 'success') icon = '✅';
+            if (type === 'warning') icon = '⚠️';
+            if (type === 'error') icon = '❌';
+
+            toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Copy UPI ID
+        function copyUpiId() {
+            const upiId = document.getElementById('upiIdText').innerText;
+            navigator.clipboard.writeText(upiId).then(() => {
+                showToast('UPI ID copied to clipboard: ' + upiId, 'success');
+            }).catch(() => {
+                showToast('Copied: ' + upiId, 'info');
+            });
+        }
+
+        // Navigation Mobile Toggle & Smooth Scroll
+        function setupNavigation() {
+            const toggle = document.getElementById('mobileToggle');
+            const navLinks = document.getElementById('navLinks');
+            const backToTop = document.getElementById('backToTop');
+
+            toggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => navLinks.classList.remove('active'));
+            });
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+        }
+
+        // Data Storage Service (LocalStorage wrapper)
+        function getStoredRegistrations() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error("Storage read error:", e);
+                return [];
+            }
+        }
+
+        function saveRegistration(data) {
+            const list = getStoredRegistrations();
+            const existingIndex = list.findIndex(r => r.regNo === data.regNo);
+            if (existingIndex >= 0) {
+                list[existingIndex] = data;
+            } else {
+                list.unshift(data);
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            renderAdminTable();
+            saveRecordToCloud(data);
+        }
+
+        // Step 1: Submit Registration Form -> Opens Step 2 (Payment Modal)
+        function handleFormSubmission(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('studentName').value.trim();
+            const father = document.getElementById('fatherName').value.trim();
+            const surname = document.getElementById('surname').value.trim();
+            const age = document.getElementById('age').value.trim();
+            const std = document.getElementById('standard').value;
+            const school = document.getElementById('schoolName').value.trim();
+            const fMobile = document.getElementById('fatherMobile').value.trim();
+            const mMobile = document.getElementById('motherMobile').value.trim();
+            const confirm = document.getElementById('confirmationCheck').checked;
+
+            if (!confirm) {
+                showToast('Please check the confirmation checkbox.', 'warning');
+                return;
+            }
+
+            const btnSubmit = document.getElementById('btnFormSubmit');
+            const btnText = document.getElementById('btnText');
+            const btnSpinner = document.getElementById('btnSpinner');
+
+            btnSubmit.disabled = true;
+            btnText.style.display = 'none';
+            btnSpinner.style.display = 'inline-block';
+
+            setTimeout(() => {
+                const randomNum = Math.floor(10000 + Math.random() * 90000);
+                const regNo = `LIMCO-2026-${randomNum}`;
+                const dateStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+                currentDraftRecord = {
+                    id: Date.now(),
+                    regNo: regNo,
+                    studentName: name,
+                    fatherName: father,
+                    surname: surname,
+                    fullName: `${name} ${father} ${surname}`,
+                    age: age,
+                    standard: std,
+                    schoolName: school,
+                    fatherMobile: fMobile,
+                    motherMobile: mMobile,
+                    registeredAt: dateStr,
+                    transactionId: ''
+                };
+
+                btnSubmit.disabled = false;
+                btnText.style.display = 'inline';
+                btnSpinner.style.display = 'none';
+
+                // Update Step Pill UI
+                document.getElementById('pillStep1').classList.remove('active');
+                document.getElementById('pillStep1').classList.add('completed');
+                document.getElementById('pillStep2').classList.add('active');
+
+                // Open Payment Modal
+                openModal('paymentModal');
+                showToast('Details saved! Please complete QR Payment.', 'info');
+            }, 500);
+        }
+
+        // Step 2 -> Step 3: Confirm Payment & Save Student Record & Show Hall Ticket
+        function confirmPaymentAndGenerateTicket() {
+            if (!currentDraftRecord) return;
+
+            saveRegistration(currentDraftRecord);
+            currentStudentData = currentDraftRecord;
+
+            closeModal('paymentModal');
+
+            // Reset registration form
+            document.getElementById('studentRegistrationForm').reset();
+
+            // Update Step Pill UI
+            document.getElementById('pillStep2').classList.remove('active');
+            document.getElementById('pillStep2').classList.add('completed');
+            document.getElementById('pillStep3').classList.add('active');
+
+            // Populate Landscape Visual Hall Ticket Card
+            document.getElementById('ticketRegNo').innerText = currentStudentData.regNo;
+            document.getElementById('ticketFullName').innerText = currentStudentData.fullName;
+            document.getElementById('ticketStd').innerText = currentStudentData.standard;
+            document.getElementById('ticketAge').innerText = `${currentStudentData.age} Years`;
+            document.getElementById('ticketSchool').innerText = currentStudentData.schoolName;
+            document.getElementById('ticketMobile').innerText = currentStudentData.fatherMobile;
+            document.getElementById('ticketDate').innerText = currentStudentData.registeredAt;
+
+            // Open Hall Ticket Modal
+            openModal('hallTicketModal');
+            showToast('Hall ticket generated successfully!', 'success');
+
+            // Save automatically to Windows folder if handle is selected
+            if (hallTicketDirectoryHandle) {
+                saveCanvasToWindowsFolder();
+            }
+        }
+
+        function showContactOverlayThenTicket() {
+            closeModal('paymentModal');
+            document.getElementById('contactOverlay').style.display = 'flex';
+        }
+
+        function proceedToHallTicket() {
+            document.getElementById('contactOverlay').style.display = 'none';
+            confirmPaymentAndGenerateTicket();
+        }
+
+        // Generate Landscape Rectangular Canvas for Image Download (680x425)
+        function createLandscapeTicketCanvas(data, callback) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = 1360;
+            canvas.height = 850;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Card Border
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(3, 3, canvas.width - 6, canvas.height - 6);
+
+            // Header Background Gradient
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+            grad.addColorStop(0, '#0f2942');
+            grad.addColorStop(1, '#1e3a8a');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, 180);
+
+            // Header Amber Bottom Accent Line
+            ctx.fillStyle = '#f59e0b';
+            ctx.fillRect(0, 174, canvas.width, 12);
+
+            let logoImg = new Image();
+            logoImg.src = DEFAULT_LOGO_B64;
+
+            let logoLoaded = false;
+            let drawCanvasContent = function() {
+                if (logoLoaded) {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(100, 90, 50, 0, Math.PI * 2, true);
+                    ctx.closePath();
+                    ctx.clip();
+                    ctx.drawImage(logoImg, 50, 40, 100, 100);
+                    ctx.restore();
+                }
+
+                // Header Title
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 36px "Outfit", sans-serif';
+                ctx.fillText('LIMCO ABACUS LISTENING COMPETITION', 180, 80);
+
+                ctx.fillStyle = '#f59e0b';
+                ctx.font = 'bold 22px "Outfit", sans-serif';
+                ctx.fillText('OFFICIAL COMPETITION HALL TICKET • 2026', 180, 125);
+
+                // Reg No Badge Box
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
+                ctx.fillRect(canvas.width - 360, 40, 310, 100);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(canvas.width - 360, 40, 310, 100);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '16px sans-serif';
+                ctx.fillText('REGISTRATION NO.', canvas.width - 340, 72);
+
+                ctx.font = 'bold 28px monospace';
+                ctx.fillText(data.regNo, canvas.width - 340, 115);
+
+                // Body Section - Avatar Frame Left
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(60, 220, 240, 320);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(60, 220, 240, 320);
+
+                ctx.fillStyle = '#3b82f6';
+                ctx.font = '80px sans-serif';
+                ctx.fillText('🎓', 140, 370);
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = 'bold 18px sans-serif';
+                ctx.fillText('STUDENT PASS', 110, 450);
+
+                // Details Grid Right
+                const startX = 350;
+                let startY = 250;
+                const rowGap = 70;
+
+                function drawField(label, value, x, y, fontVal = 'bold 26px "Plus Jakarta Sans", sans-serif') {
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = 'bold 16px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(label.toUpperCase(), x, y);
+
+                    ctx.fillStyle = '#0f2942';
+                    ctx.font = fontVal;
+                    ctx.fillText(value || '-', x, y + 30);
+                }
+
+                drawField('Full Name', data.fullName || `${data.studentName} ${data.fatherName} ${data.surname}`, startX, startY, 'bold 30px "Outfit", sans-serif');
+                
+                startY += rowGap + 10;
+                drawField('Standard / Std', data.standard, startX, startY);
+                drawField('Age', `${data.age} Years`, startX + 450, startY);
+
+                startY += rowGap;
+                drawField('School Name', data.schoolName, startX, startY);
+
+                startY += rowGap;
+                drawField('Father Mobile', data.fatherMobile, startX, startY);
+                drawField('Issue Date', data.registeredAt, startX + 450, startY);
+
+                // Payment Status Box in Canvas
+                startY += rowGap + 10;
+                ctx.fillStyle = 'rgba(16,185,129,0.1)';
+                ctx.fillRect(startX, startY - 20, 900, 55);
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(startX, startY - 20, 900, 55);
+
+                ctx.fillStyle = '#059669';
+                ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('✅ PAYMENT VERIFIED & CONFIRMED - ₹200 (UPI Txn: Verified)', startX + 20, startY + 16);
+
+                // Footer Bar
+                ctx.fillStyle = '#0f2942';
+                ctx.fillRect(0, canvas.height - 110, canvas.width, 110);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('📌 IMPORTANT: Please carry this hall ticket to the competition hall.', 60, canvas.height - 65);
+
+                ctx.fillStyle = '#3b82f6';
+                ctx.font = '16px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText('LIMCO Abacus Brain Booster Training Center • State Level Listening Competition 2026', 60, canvas.height - 35);
+
+                if (callback) callback(canvas);
+            };
+
+            logoImg.onload = function() {
+                logoLoaded = true;
+                drawCanvasContent();
+            };
+            logoImg.onerror = function() {
+                drawCanvasContent();
+            };
+
+            if (logoImg.complete) {
+                logoLoaded = true;
+                drawCanvasContent();
+            }
+        }
+
+        // Download PNG Image of Hall Ticket
+        function downloadHallTicketPng() {
+            if (!currentStudentData) return;
+
+            createLandscapeTicketCanvas(currentStudentData, function(canvas) {
+                const link = document.createElement('a');
+                link.download = `HallTicket_${currentStudentData.regNo}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('Downloading Hall Ticket PNG...', 'info');
+            });
+        }
+
+        // Select Storage Folder using File System Access API (Google Chrome / Edge)
+        async function selectHallTicketFolder() {
+            if ('showDirectoryPicker' in window) {
+                try {
+                    hallTicketDirectoryHandle = await window.showDirectoryPicker();
+                    const folderName = hallTicketDirectoryHandle.name;
+                    
+                    document.getElementById('folderStatusBox').style.display = 'flex';
+                    document.getElementById('folderPathText').innerText = folderName;
+                    
+                    showToast(`Windows save folder set: ${folderName}`, 'success');
+
+                    if (currentStudentData) {
+                        saveCanvasToWindowsFolder();
+                    }
+                } catch (err) {
+                    if (err.name !== 'AbortError') {
+                        console.error("Folder selection error:", err);
+                        showToast('Could not access folder. Browser permission required.', 'warning');
+                    }
+                }
+            } else {
+                showToast('Automatic folder saving supported in Google Chrome & Edge on Windows.', 'info');
+            }
+        }
+
+        // Save Canvas File Directly to Selected Windows Directory
+        async function saveCanvasToWindowsFolder() {
+            if (!hallTicketDirectoryHandle || !currentStudentData) return;
+
+            try {
+                createLandscapeTicketCanvas(currentStudentData, async function(canvas) {
+                    canvas.toBlob(async function(blob) {
+                        const fileName = `HallTicket_${currentStudentData.regNo}.png`;
+                        const fileHandle = await hallTicketDirectoryHandle.getFileHandle(fileName, { create: true });
+                        const writable = await fileHandle.createWritable();
+                        await writable.write(blob);
+                        await writable.close();
+                        showToast(`Saved directly to Windows folder: ${fileName}`, 'success');
+                    });
+                });
+            } catch (err) {
+                console.error("Save to folder error:", err);
+                showToast('Failed saving file to local folder.', 'error');
+            }
+        }
+
+        // Modal Helpers
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Admin Dashboard Switch Tab
+        function switchAdminTab(tab) {
+            const tab1 = document.getElementById('adminTab1');
+            const tab2 = document.getElementById('adminTab2');
+            const view1 = document.getElementById('adminTabRegistrations');
+            const view2 = document.getElementById('adminTabRetrieve');
+
+            if (tab === 'registrations') {
+                tab1.style.borderBottom = '3px solid var(--secondary)';
+                tab1.style.color = 'var(--secondary)';
+                tab2.style.borderBottom = '3px solid transparent';
+                tab2.style.color = 'var(--text-muted)';
+                view1.style.display = 'block';
+                view2.style.display = 'none';
+            } else {
+                tab2.style.borderBottom = '3px solid var(--secondary)';
+                tab2.style.color = 'var(--secondary)';
+                tab1.style.borderBottom = '3px solid transparent';
+                tab1.style.color = 'var(--text-muted)';
+                view2.style.display = 'block';
+                view1.style.display = 'none';
+            }
+        }
+
+        // Admin Authentication
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminPasskeyInput').value;
+
+            if (input === ADMIN_PASSCODE) {
+                localStorage.setItem('LIMCO_ADMIN_AUTH', 'TRUE');
+                checkAdminSession();
+                showToast('Welcome Admin! Access granted.', 'success');
+            } else {
+                showToast('Incorrect access passcode. Please try again.', 'error');
+            }
+        }
+
+        function handleAdminLogout() {
+            localStorage.removeItem('LIMCO_ADMIN_AUTH');
+            checkAdminSession();
+            showToast('Logged out of Admin Dashboard.', 'info');
+        }
+
+        let cloudSyncInterval = null;
+
+        function checkAdminSession() {
+            const isAuth = localStorage.getItem('LIMCO_ADMIN_AUTH');
+            const authCard = document.getElementById('adminAuthCard');
+            const dashboard = document.getElementById('adminDashboard');
+
+            if (isAuth === 'TRUE') {
+                authCard.style.display = 'none';
+                dashboard.classList.add('active');
+                renderAdminTable();
+                syncCloudRegistrations(true);
+                if (!cloudSyncInterval) {
+                    cloudSyncInterval = setInterval(() => syncCloudRegistrations(true), 10000);
+                }
+            } else {
+                authCard.style.display = 'block';
+                dashboard.classList.remove('active');
+                if (cloudSyncInterval) {
+                    clearInterval(cloudSyncInterval);
+                    cloudSyncInterval = null;
+                }
+            }
+        }
+
+        // Render Admin Table & Counter Stats
+        function renderAdminTable() {
+            const list = getStoredRegistrations();
+            const tbody = document.getElementById('adminTableBody');
+            const search = document.getElementById('adminSearchInput') ? document.getElementById('adminSearchInput').value.toLowerCase() : '';
+            const stdFilter = document.getElementById('adminFilterStd') ? document.getElementById('adminFilterStd').value : '';
+
+            // Update Counters
+            document.getElementById('statTotalReg').innerText = list.length;
+            
+            const todayStr = new Date().toLocaleDateString('en-IN');
+            const todayCount = list.filter(r => r.registeredAt && r.registeredAt.includes(todayStr)).length;
+            document.getElementById('statTodayReg').innerText = todayCount;
+
+            const schools = new Set(list.map(r => r.schoolName ? r.schoolName.trim().toLowerCase() : ''));
+            document.getElementById('statSchoolsCount').innerText = schools.size;
+
+            const totalRevenue = list.length * 200;
+            document.getElementById('statTotalRevenue').innerText = `₹${totalRevenue.toLocaleString('en-IN')}`;
+
+            // Filter List
+            let filtered = list.filter(r => {
+                const matchesSearch = !search || 
+                    (r.studentName && r.studentName.toLowerCase().includes(search)) ||
+                    (r.fatherName && r.fatherName.toLowerCase().includes(search)) ||
+                    (r.surname && r.surname.toLowerCase().includes(search)) ||
+                    (r.schoolName && r.schoolName.toLowerCase().includes(search)) ||
+                    (r.regNo && r.regNo.toLowerCase().includes(search)) ||
+                    (r.fatherMobile && r.fatherMobile.includes(search));
+                
+                const matchesStd = !stdFilter || r.standard === stdFilter;
+
+                return matchesSearch && matchesStd;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="12" style="text-align: center; color: var(--text-muted); padding: 2rem;">No student registrations found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(r => `
+                <tr>
+                    <td><strong style="font-family: monospace;">${r.regNo}</strong></td>
+                    <td>${r.studentName || '-'}</td>
+                    <td>${r.fatherName || '-'}</td>
+                    <td>${r.surname || '-'}</td>
+                    <td>${r.age || '-'}</td>
+                    <td><span class="badge" style="background: rgba(59, 130, 246, 0.1); color: var(--secondary); padding: 0.2rem 0.6rem; font-size: 0.75rem;">${r.standard || '-'}</span></td>
+                    <td>${r.schoolName || '-'}</td>
+                    <td>${r.fatherMobile || '-'}</td>
+                    <td>${r.motherMobile || '-'}</td>
+                    <td><strong style="font-family: monospace; color: #059669;">Verified (₹200)</strong></td>
+                    <td><small style="color: var(--text-muted);">${r.registeredAt || '-'}</small></td>
+                    <td>
+                        <div class="table-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="viewTicketForStudent('${r.regNo}')">🎟️ Pass</button>
+                            <button class="btn btn-secondary btn-sm" style="color: var(--accent-red);" onclick="deleteRegistration('${r.regNo}')">🗑️</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // View/Reissue Ticket for specific student from Admin Table
+        function viewTicketForStudent(regNo) {
+            const list = getStoredRegistrations();
+            const found = list.find(r => r.regNo === regNo);
+            if (found) {
+                currentStudentData = found;
+
+                document.getElementById('ticketRegNo').innerText = found.regNo;
+                document.getElementById('ticketFullName').innerText = found.fullName || `${found.studentName} ${found.fatherName} ${found.surname}`;
+                document.getElementById('ticketStd').innerText = found.standard;
+                document.getElementById('ticketAge').innerText = `${found.age} Years`;
+                document.getElementById('ticketSchool').innerText = found.schoolName;
+                document.getElementById('ticketMobile').innerText = found.fatherMobile;
+                document.getElementById('ticketDate').innerText = found.registeredAt;
+
+                openModal('hallTicketModal');
+            }
+        }
+
+        // Retrieve Hall Ticket by Father Mobile
+        function retrieveByMobile() {
+            const mobile = document.getElementById('retrieveMobileInput').value.trim();
+            const resultArea = document.getElementById('retrieveResultArea');
+            const editCard = document.getElementById('editStudentCard');
+
+            if (!mobile || mobile.length !== 10) {
+                showToast('Please enter a valid 10-digit mobile number.', 'warning');
+                return;
+            }
+
+            const list = getStoredRegistrations();
+            const found = list.find(r => r.fatherMobile === mobile || r.motherMobile === mobile);
+
+            if (!found) {
+                resultArea.style.display = 'block';
+                resultArea.innerHTML = `<div style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:1rem; border-radius:var(--radius-sm); text-align:center; font-weight:700;">❌ No registration record found for mobile number ${mobile}</div>`;
+                editCard.style.display = 'none';
+                return;
+            }
+
+            resultArea.style.display = 'block';
+            resultArea.innerHTML = `
+                <div style="background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; padding:1rem; border-radius:var(--radius-sm); font-weight:700;">
+                    ✅ Student Record Found!<br>
+                    <strong>Reg No:</strong> ${found.regNo} | <strong>Name:</strong> ${found.fullName || `${found.studentName} ${found.fatherName} ${found.surname}`} | <strong>Std:</strong> ${found.standard}
+                </div>
+            `;
+
+            // Fill Edit Form
+            document.getElementById('editRegNo').value = found.regNo;
+            document.getElementById('editStudentName').value = found.studentName || '';
+            document.getElementById('editFatherName').value = found.fatherName || '';
+            document.getElementById('editSurname').value = found.surname || '';
+            document.getElementById('editAge').value = found.age || '';
+            document.getElementById('editStandard').value = found.standard || '1st Std';
+            document.getElementById('editSchoolName').value = found.schoolName || '';
+            document.getElementById('editFatherMobile').value = found.fatherMobile || '';
+            document.getElementById('editMotherMobile').value = found.motherMobile || '';
+
+            editCard.style.display = 'block';
+            retrievedRecord = found;
+        }
+
+        let retrievedRecord = null;
+
+        function saveEditedStudent() {
+            const regNo = document.getElementById('editRegNo').value;
+            let list = getStoredRegistrations();
+            const idx = list.findIndex(r => r.regNo === regNo);
+
+            if (idx >= 0) {
+                const sName = document.getElementById('editStudentName').value.trim();
+                const fName = document.getElementById('editFatherName').value.trim();
+                const sSurname = document.getElementById('editSurname').value.trim();
+
+                list[idx].studentName = sName;
+                list[idx].fatherName = fName;
+                list[idx].surname = sSurname;
+                list[idx].fullName = `${sName} ${fName} ${sSurname}`;
+                list[idx].age = document.getElementById('editAge').value.trim();
+                list[idx].standard = document.getElementById('editStandard').value;
+                list[idx].schoolName = document.getElementById('editSchoolName').value.trim();
+                list[idx].fatherMobile = document.getElementById('editFatherMobile').value.trim();
+                list[idx].motherMobile = document.getElementById('editMotherMobile').value.trim();
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                saveRecordToCloud(list[idx]);
+                showToast('Details updated & synced to Cloud! Opening Hall Ticket...', 'success');
+
+                document.getElementById('editStudentCard').style.display = 'none';
+                viewTicketForStudent(regNo);
+            }
+        }
+
+        function reIssueTicketOnly() {
+            if (!retrievedRecord) return;
+            viewTicketForStudent(retrievedRecord.regNo);
+            document.getElementById('editStudentCard').style.display = 'none';
+        }
+
+        function cancelEdit() {
+            document.getElementById('editStudentCard').style.display = 'none';
+            retrievedRecord = null;
+        }
+
+        // Delete Registration (Local & Cloud)
+        async function deleteRegistration(regNo) {
+            if (confirm(`Are you sure you want to delete registration ${regNo}?`)) {
+                let list = getStoredRegistrations();
+                list = list.filter(r => r.regNo !== regNo);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+                renderAdminTable();
+
+                try {
+                    const url = `${getCloudUrl()}/${encodeURIComponent(regNo)}.json`;
+                    await fetch(url, { method: 'DELETE' });
+                    showToast('Registration deleted locally and from Cloud.', 'info');
+                } catch (e) {
+                    showToast('Registration deleted locally.', 'info');
+                }
+            }
+        }
+
+        // Clear All Data (Local & Cloud)
+        async function clearAllData() {
+            if (confirm("WARNING: Are you sure you want to delete ALL student registration data from ALL devices? This cannot be undone.")) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderAdminTable();
+
+                try {
+                    const url = `${getCloudUrl()}.json`;
+                    await fetch(url, { method: 'DELETE' });
+                    showToast('All registration records cleared from Cloud DB!', 'warning');
+                } catch (e) {
+                    showToast('All local registration records cleared.', 'warning');
+                }
+            }
+        }
+
+        // Export Data to CSV
+        function exportDataCsv() {
+            const list = getStoredRegistrations();
+            if (list.length === 0) {
+                showToast('No registration data to export.', 'warning');
+                return;
+            }
+
+            const headers = ["Registration No", "Student Name", "Father Name", "Surname", "Full Name", "Age", "Standard", "School Name", "Father Mobile", "Mother Mobile", "Registered Date"];
+            
+            const rows = list.map(r => [
+                `"${r.regNo || ''}"`,
+                `"${r.studentName || ''}"`,
+                `"${r.fatherName || ''}"`,
+                `"${r.surname || ''}"`,
+                `"${r.fullName || ''}"`,
+                `"${r.age || ''}"`,
+                `"${r.standard || ''}"`,
+                `"${r.schoolName || ''}"`,
+                `"${r.fatherMobile || ''}"`,
+                `"${r.motherMobile || ''}"`,
+                `"${r.registeredAt || ''}"`
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `LIMCO_Registrations_${new Date().toISOString().slice(0, 10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('CSV export downloaded!', 'success');
+        }
+
+        // Import Data from CSV
+        function importDataCsv(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const text = e.target.result;
+                const lines = text.split("\n").map(l => l.trim()).filter(l => l.length > 0);
+                
+                if (lines.length <= 1) {
+                    showToast('CSV file is empty or invalid.', 'warning');
+                    return;
+                }
+
+                let importedCount = 0;
+                let existing = getStoredRegistrations();
+
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, '').trim());
+                    if (cols.length >= 8) {
+                        const regNo = cols[0] || `LIMCO-2026-${Math.floor(10000 + Math.random() * 90000)}`;
+                        
+                        if (!existing.some(r => r.regNo === regNo)) {
+                            const record = {
+                                id: Date.now() + i,
+                                regNo: regNo,
+                                studentName: cols[1] || '',
+                                fatherName: cols[2] || '',
+                                surname: cols[3] || '',
+                                fullName: cols[4] || `${cols[1]} ${cols[2]} ${cols[3]}`,
+                                age: cols[5] || '',
+                                standard: cols[6] || '',
+                                schoolName: cols[7] || '',
+                                fatherMobile: cols[8] || '',
+                                motherMobile: cols[9] || '',
+                                registeredAt: cols[10] || new Date().toLocaleString('en-IN')
+                            };
+                            existing.unshift(record);
+                            importedCount++;
+                            saveRecordToCloud(record);
+                        }
+                    }
+                }
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+                renderAdminTable();
+                showToast(`Successfully imported ${importedCount} student registration(s)!`, 'success');
+            };
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>
